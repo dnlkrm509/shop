@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout Success</title>
+</head>
+<body>
+  <script>
+    const token = localStorage.getItem('token');
+  
+    fetch(`http://localhost:8080/checkout/success`, {
+      method: 'GET',
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    })
+    .then(res => res.json())
+    .then(data => {
+      document.body.innerHTML += `
+        <h1>Thank you!</h1>
+        <p>Your order has been paid successfully.</p>
+        <a href="./products.html">Back to Products</a>
+      `;
+    })
+    .catch(err => {
+      document.body.innerHTML += `<p>Error: ${err.message}</p>`;
+    });
+  </script>
+</body>
+
+</html>

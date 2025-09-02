@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products</title>
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <nav>
+    <ul class="list" id="left-list">
+      <li><a href="./products.html" class="active">Products</a></li>
+      <!-- Added authentication-based nav links dynatically -->
+    </ul>
+    <ul class="list" id="right-list">
+      <!-- Add login/signup or logout links here -->
+    </ul>
+  </nav>
+
+  <main>
+    <div id="product-grid" class="item-grid">
+      <!-- Products will be loaded here dynamically -->
+    </div>
+    <section id="pagination" class="pagination"></section>
+  </main>
+  <script src="../js/shop.js"></script>
+</body>
+</html>

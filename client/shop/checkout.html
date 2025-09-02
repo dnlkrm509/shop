@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="../config.js"></script>
+</head>
+<body>
+    <h2>Checkout</h2>
+    <p id="summary">Loading...</p>
+    <button onclick="payNow()" class="btn">Pay Now</button>
+    <script>
+        window.onload = async function () {
+            const token = localStorage.getItem('token');
+        
+            if (!token) {
+                alert('Missing product or not logged in.');
+                window.location.href = 'products.html';
+                return;
+            }
+        
+            try {
+                const response = await fetch(`http://localhost:8080/checkout`, {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+                });
+        
+                if (!response.ok) throw new Error('Failed to get checkout session');
+        
+                const data = await response.json();
+        
+                // Show payment summary:
+                document.getElementById('summary').innerText = `Amount to pay: $${(data.total).toFixed(2)}`;
+        
+                // Save session ID for checkout button
+                window.stripeSessionId = data.sessionId;
+        
+            } catch (err) {
+                console.error(err);
+                alert('Error loading checkout info.');
+                window.location.href = 'cart.html';
+            }
+        };
+    
+        function payNow() {
+        const stripe = Stripe(window.env.STRIPE_PUBLIC_KEY);
+    
+        stripe.redirectToCheckout({ sessionId: window.stripeSessionId })
+            .then(result => {
+                if (result.error) {
+                    alert(result.error.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reset Password</title>
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <nav>
+    <ul class="list" id="left-list">
+      <li><a href="../shop/products.html">Products</a></li>
+    </ul>
+    <ul class="list" id="right-list">
+      <li><a href="./login.html">Login</a></li>
+      <li><a href="./signup.html">Signup</a></li>
+    </ul>
+  </nav>
+  <main>
+    <div class="reset-form">
+      <div class="input-div">
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email" required />
+      </div>
+      <div>
+        <button type="button" class="btn" onclick="reset()">Reset</button>
+      </div>
+    </div>
+  </main>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
